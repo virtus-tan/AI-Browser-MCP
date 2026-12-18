@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Browser MCP - Settings</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Browser MCP</h1>
+      <p class="sub">Connect this browser to the bridge that opencode talks to.</p>
+
+      <section class="card">
+        <h2>Connection</h2>
+
+        <label class="field">
+          <span>Bridge port</span>
+          <input id="port" type="number" min="1" max="65535" placeholder="8765" />
+        </label>
+
+        <label class="field">
+          <span>Pairing token</span>
+          <input id="token" type="password" placeholder="paste from the bridge output" autocomplete="off" />
+          <button type="button" class="reveal" id="reveal">show</button>
+        </label>
+
+        <p class="help">
+          The token is printed when the bridge starts, and stored in
+          <code>Browser MCP/.run/token.txt</code>.
+        </p>
+
+        <label class="field">
+          <span>Browser label</span>
+          <input id="label" type="text" placeholder="work / personal / test" />
+        </label>
+
+        <p class="help">
+          Only cosmetic - it helps you tell two browsers apart. The Tab ID prefix is
+          the two-character tag shown below.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>Automation engine</h2>
+
+        <label class="field">
+          <span>Default engine</span>
+          <select id="engine">
+            <option value="auto">Auto - DevTools Protocol, fallback to DOM (recommended)</option>
+            <option value="cdp">DevTools Protocol only - trusted input, console, network</option>
+            <option value="dom">DOM only - no debugging bar, no console/network</option>
+          </select>
+        </label>
+
+        <p class="help">
+          The DevTools Protocol shows a "Browser MCP started debugging this browser" bar and
+          cannot attach while DevTools is open on the same tab. DOM mode has neither
+          limitation but cannot produce trusted clicks or read the console.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>Tab ID</h2>
+        <p class="help">
+          Switch on <b>This tab is active</b> in the popup to give a tab an ID like <code>K7-A1B2</code>
+          (the first two characters identify this browser, the last four identify the tab) and let the
+          AI read it. Only active tabs get a code; all other tabs are blocked.
+        </p>
+        <div class="row">
+          <code class="tagbig" id="tag">--</code>
+          <button type="button" class="btn" id="regen">Regenerate browser tag</button>
+        </div>
+        <p class="help warn">
+          Regenerating changes the prefix of every Tab ID on this browser, so any ID you
+          already quoted in a chat stops working.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>Status</h2>
+        <pre id="status" class="status">checking...</pre>
+        <div class="row">
+          <button type="button" class="btn" id="save">Save</button>
+          <button type="button" class="btn ghost" id="connect">Reconnect</button>
+        </div>
+        <p class="msg" id="msg"></p>
+      </section>
+    </main>
+    <script type="module" src="options.js"></script>
+  </body>
+</html>

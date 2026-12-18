@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Browser MCP</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="brand">
+        <span class="dot" id="statusDot" title="bridge status"></span>
+        <span class="title">Browser MCP</span>
+        <span class="tag" id="tagLabel">--</span>
+      </div>
+      <button class="icon" id="openOptions" title="Settings">⚙</button>
+    </header>
+
+    <section class="active-card">
+      <div class="active-head">
+        <div class="label">Focused tab</div>
+        <label class="switch" title="Let the AI read and control this tab">
+          <input type="checkbox" id="activeToggle" />
+          <span class="slider"></span>
+          <span class="switch-text">This tab is active</span>
+        </label>
+      </div>
+      <div class="id-row">
+        <code class="big-id" id="activeId">--</code>
+        <button class="btn small" id="copyActive">Copy</button>
+      </div>
+      <div class="meta" id="activeMeta">-</div>
+      <div class="meta small-note">Only active tabs get a code and can be read by AI.</div>
+      <button class="btn ghost full" id="copyCommand">Copy "Can you see what I open on ID ..."</button>
+    </section>
+
+    <section class="list-head">
+      <span>Tabs <span class="count" id="tabCount">0</span></span>
+      <span class="hint">click to focus · toggle to allow AI</span>
+    </section>
+
+    <ul class="tablist" id="tablist"></ul>
+
+    <footer class="bottom">
+      <div class="conn" id="connText">checking...</div>
+      <div class="actions">
+        <button class="btn tiny" id="reconnect">Reconnect</button>
+        <button class="btn tiny" id="refresh">Refresh</button>
+      </div>
+    </footer>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

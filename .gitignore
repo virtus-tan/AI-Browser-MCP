@@ -1,0 +1,12 @@
+# Runtime state: pairing token, logs, browser profile, screenshots
+.run/
+
+# Dependencies (the project has none at runtime, but test tooling may add some)
+node_modules/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.log
+.idea/
+.vscode/

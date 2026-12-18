@@ -1,0 +1,31 @@
+{
+  "_comment_1": "Merge this into ~/.config/opencode/opencode.jsonc",
+  "_comment_2": "Replace /absolute/path/to/Browser MCP with the folder where you cloned this repository.",
+  "_comment_3": "Set BROWSER_MCP_ROOT to the same folder if the plugin cannot find it automatically.",
+  "_comment_4": "BROWSER_MCP_PORT defaults to 8765; change it only if that port is already taken.",
+
+  "mcp": {
+    "browsermcp": {
+      "type": "local",
+      "command": ["node", "/absolute/path/to/Browser MCP/server/index.js"],
+      "enabled": true,
+      "timeout": 30000,
+      "environment": {
+        "BROWSER_MCP_PORT": "8765"
+      }
+    }
+  },
+
+  "plugin": ["./plugins/browser-mcp.mjs"],
+
+  "agent": {
+    "browser": {
+      "description": "Drives the user's real browser tabs by Tab ID.",
+      "mode": "subagent",
+      "tools": {
+        "browsermcp_*": true,
+        "browser_*": true
+      }
+    }
+  }
+}
