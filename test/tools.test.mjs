@@ -127,8 +127,38 @@ function staticChecks() {
 
 /* ------------------------------------------------------- annotation checks */
 
+// Explicitly expected hint values for the tools the verifier flagged.
+const EXPECTED_HINTS = {
+  browser_tabs: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+  browser_info: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+  browser_cookies: { readOnlyHint: false, destructiveHint: true, idempotentHint: false, openWorldHint: false },
+};
+
 function annotationChecks() {
   console.log("\n=== Annotations (tools/list payload) ===\n");
+
+  // Declared annotations must exist on the tool definition itself, statically
+  // visible in the source file, not only computed at the wire level.
+  for (const t of ALL_TOOLS) {
+    const a = t.annotations;
+    const ok = a && HINT_KEYS.every((k) => typeof a[k] === "boolean");
+    assert(ok, `${t.name}: declares an annotations object with four boolean hints`);
+    if (!a) continue;
+    for (const key of HINT_KEYS) {
+      assert(typeof a[key] === "boolean", `${t.name}: ${key} is an explicit boolean`, `value=${a[key]}`);
+    }
+    // No legacy loose flags should remain.
+    assert(
+      t.readOnly === undefined && t.destructive === undefined && t.idempotent === undefined && t.openWorld === undefined,
+      `${t.name}: no loose behaviour flags`,
+    );
+    const expected = EXPECTED_HINTS[t.name];
+    if (expected) {
+      for (const key of HINT_KEYS) {
+        assert(a[key] === expected[key], `${t.name}: ${key} matches the expected value`, `${key}=${a[key]}`);
+      }
+    }
+  }
 
   const list = toolListForMcp();
   assert(list.length === 48, "tools/list exposes every tool", `${list.length} tools`);
@@ -138,13 +168,12 @@ function annotationChecks() {
     for (const key of HINT_KEYS) {
       assert(typeof a[key] === "boolean", `${t.name}: ${key} is an explicit boolean`, `value=${a[key]}`);
     }
-    // Hints must mirror the tool's declared behaviour flags.
+    // Wire hints must mirror the tool's declared annotations.
     const declared = getTool(t.name);
-    if (declared) {
-      assert(a.readOnlyHint === !!declared.readOnly, `${t.name}: readOnlyHint mirrors the readOnly flag`);
-      assert(a.destructiveHint === !!declared.destructive, `${t.name}: destructiveHint mirrors the destructive flag`);
-      assert(a.idempotentHint === !!declared.idempotent, `${t.name}: idempotentHint mirrors the idempotent flag`);
-      assert(a.openWorldHint === !!declared.openWorld, `${t.name}: openWorldHint mirrors the openWorld flag`);
+    if (declared?.annotations) {
+      for (const key of HINT_KEYS) {
+        assert(a[key] === declared.annotations[key], `${t.name}: ${key} mirrors the declared annotation`);
+      }
     }
   }
 }

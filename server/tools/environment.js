@@ -8,10 +8,12 @@ export const envTools = [
     title: "Cookies",
     description:
       "Read, set or delete cookies for the tab's site. Equivalent to the DevTools Application > Cookies panel.",
-    destructive: true,
-    readOnly: false,
-    idempotent: false,
-    openWorld: false,
+    annotations: {
+      readOnlyHint: false,
+      destructiveHint: true,
+      idempotentHint: false,
+      openWorldHint: false,
+    },
     inputSchema: {
       type: "object",
       properties: {
@@ -37,10 +39,12 @@ export const envTools = [
     description:
       "Read, write or clear localStorage, sessionStorage or IndexedDB keys for the tab's origin. " +
       "This is where most sites keep auth tokens and app state.",
-    destructive: true,
-    readOnly: false,
-    idempotent: false,
-    openWorld: false,
+    annotations: {
+      readOnlyHint: false,
+      destructiveHint: true,
+      idempotentHint: false,
+      openWorldHint: false,
+    },
     inputSchema: {
       type: "object",
       properties: {
@@ -63,9 +67,12 @@ export const envTools = [
       "Pretend to be another device or environment: mobile viewport and touch, user agent, timezone, " +
       "locale, geolocation, colour scheme, reduced motion, network throttling. Pass reset:true to undo. " +
       "Reload after changing the user agent for it to take effect on the page.",
-    readOnly: false,
-    idempotent: true,
-    openWorld: false,
+    annotations: {
+      readOnlyHint: false,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false,
+    },
     inputSchema: {
       type: "object",
       properties: {
@@ -102,10 +109,12 @@ export const envTools = [
     description:
       "Add, replace or remove extra HTTP headers sent by the tab on every request (auth tokens, " +
       "X-Requested-With, test flags). Pass reset:true to clear them.",
-    destructive: true,
-    readOnly: false,
-    idempotent: true,
-    openWorld: false,
+    annotations: {
+      readOnlyHint: false,
+      destructiveHint: true,
+      idempotentHint: true,
+      openWorldHint: false,
+    },
     inputSchema: {
       type: "object",
       properties: {
@@ -124,9 +133,12 @@ export const envTools = [
       "Force the DevTools Protocol engine on or off for a tab. CDP gives trusted input, console and network " +
       "capture, full-page screenshots and PDF export, but shows the 'debugging this browser' bar and cannot " +
       "coexist with an open DevTools window on the same tab.",
-    readOnly: false,
-    idempotent: true,
-    openWorld: false,
+    annotations: {
+      readOnlyHint: false,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false,
+    },
     inputSchema: {
       type: "object",
       properties: {
@@ -143,10 +155,12 @@ export const envTools = [
     description:
       "Grant or reset camera, microphone, geolocation, notifications, clipboard and similar permissions " +
       "for the tab's origin, so pages stop blocking on permission prompts.",
-    destructive: true,
-    readOnly: false,
-    idempotent: true,
-    openWorld: false,
+    annotations: {
+      readOnlyHint: false,
+      destructiveHint: true,
+      idempotentHint: true,
+      openWorldHint: false,
+    },
     inputSchema: {
       type: "object",
       properties: {
@@ -168,10 +182,12 @@ export const envTools = [
     description:
       "Search or clear the browser's history, and list recently closed tabs/sessions. Requires the history " +
       "permission.",
-    destructive: true,
-    readOnly: false,
-    idempotent: false,
-    openWorld: false,
+    annotations: {
+      readOnlyHint: false,
+      destructiveHint: true,
+      idempotentHint: false,
+      openWorldHint: false,
+    },
     inputSchema: {
       type: "object",
       properties: {
@@ -191,9 +207,12 @@ export const envTools = [
     name: "browser_bookmarks",
     title: "Bookmarks",
     description: "List the bookmark tree, or add a bookmark.",
-    readOnly: false,
-    idempotent: false,
-    openWorld: false,
+    annotations: {
+      readOnlyHint: false,
+      destructiveHint: false,
+      idempotentHint: false,
+      openWorldHint: false,
+    },
     inputSchema: {
       type: "object",
       properties: {
