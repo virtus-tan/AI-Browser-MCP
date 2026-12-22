@@ -9,6 +9,9 @@ export const navTools = [
     description:
       "Open a new tab and return its new Tab ID. Pass url to load a page immediately. " +
       "Use active:false to open it in the background.",
+    readOnly: false,
+    idempotent: false,
+    openWorld: true,
     inputSchema: {
       type: "object",
       properties: {
@@ -45,6 +48,9 @@ export const navTools = [
     title: "Close a tab",
     description: "Close one tab by its Tab ID.",
     destructive: true,
+    readOnly: false,
+    idempotent: false,
+    openWorld: false,
     inputSchema: { type: "object", properties: { ...TAB_ARG } },
     run: async (bridge, args) => {
       const { conn, tab } = bridge.registry.resolveTab(args.tab);
@@ -62,6 +68,9 @@ export const navTools = [
     description:
       "Bring a tab to the front (also focuses its window) and return its Tab ID. Use this so the user can " +
       "watch what you are doing, or so `tab`-less tool calls target it.",
+    readOnly: false,
+    idempotent: true,
+    openWorld: false,
     inputSchema: { type: "object", properties: { ...TAB_ARG } },
     run: async (bridge, args) => {
       const { conn, tab } = bridge.registry.resolveTab(args.tab);
@@ -80,6 +89,9 @@ export const navTools = [
     description:
       "Load a URL in a tab (default: the active tab). Waits for the page load to finish unless wait:false. " +
       "Relative URLs are not supported; use a full scheme.",
+    readOnly: false,
+    idempotent: true,
+    openWorld: true,
     inputSchema: {
       type: "object",
       properties: {
@@ -97,6 +109,9 @@ export const navTools = [
     name: "browser_back",
     title: "Go back",
     description: "Navigate one step back in the tab's history.",
+    readOnly: false,
+    idempotent: false,
+    openWorld: true,
     inputSchema: { type: "object", properties: { ...TAB_ARG } },
     run: (bridge, args) => forward(bridge, args, "back"),
   },
@@ -105,6 +120,9 @@ export const navTools = [
     name: "browser_forward",
     title: "Go forward",
     description: "Navigate one step forward in the tab's history.",
+    readOnly: false,
+    idempotent: false,
+    openWorld: true,
     inputSchema: { type: "object", properties: { ...TAB_ARG } },
     run: (bridge, args) => forward(bridge, args, "forward"),
   },
@@ -113,6 +131,9 @@ export const navTools = [
     name: "browser_reload",
     title: "Reload",
     description: "Reload the tab. byPassCache forces a hard reload.",
+    readOnly: false,
+    idempotent: true,
+    openWorld: true,
     inputSchema: {
       type: "object",
       properties: {
@@ -128,6 +149,9 @@ export const navTools = [
     name: "browser_stop",
     title: "Stop loading",
     description: "Stop the page load in progress.",
+    readOnly: false,
+    idempotent: true,
+    openWorld: true,
     inputSchema: { type: "object", properties: { ...TAB_ARG } },
     run: (bridge, args) => forward(bridge, args, "stop"),
   },
@@ -136,6 +160,9 @@ export const navTools = [
     name: "browser_move_tab",
     title: "Move or pin a tab",
     description: "Move a tab to another window, change its position in the tab strip, or pin/unpin it.",
+    readOnly: false,
+    idempotent: true,
+    openWorld: false,
     inputSchema: {
       type: "object",
       properties: {
@@ -153,6 +180,9 @@ export const navTools = [
     name: "browser_duplicate_tab",
     title: "Duplicate a tab",
     description: "Duplicate a tab; the copy gets its own new Tab ID.",
+    readOnly: false,
+    idempotent: false,
+    openWorld: false,
     inputSchema: { type: "object", properties: { ...TAB_ARG } },
     run: (bridge, args) => forward(bridge, args, "duplicate_tab"),
   },
@@ -164,6 +194,9 @@ export const navTools = [
       "Create, close, minimise, maximise, restore or fullscreen a browser window, or list windows with " +
       "their sizes and tab counts.",
     destructive: true,
+    readOnly: false,
+    idempotent: false,
+    openWorld: false,
     inputSchema: {
       type: "object",
       properties: {
@@ -194,6 +227,9 @@ export const navTools = [
     title: "Save as PDF",
     description:
       "Render the page to a PDF and save it to disk, like the print dialog's 'Save as PDF'.",
+    readOnly: false,
+    idempotent: true,
+    openWorld: true,
     inputSchema: {
       type: "object",
       properties: {
@@ -211,6 +247,9 @@ export const navTools = [
     name: "browser_zoom",
     title: "Zoom",
     description: "Set the page zoom level for a tab (1 = 100%).",
+    readOnly: false,
+    idempotent: true,
+    openWorld: false,
     inputSchema: {
       type: "object",
       properties: {

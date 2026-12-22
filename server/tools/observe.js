@@ -12,6 +12,8 @@ export const observeTools = [
       "browser_hover and the other interaction tools instead of guessing CSS selectors. " +
       "Prefer this over browser_get_html: it is far smaller and already filtered to what matters.",
     readOnly: true,
+    idempotent: true,
+    openWorld: true,
     inputSchema: {
       type: "object",
       properties: {
@@ -33,6 +35,8 @@ export const observeTools = [
       "Capture a PNG of the page and return it as an image. Use fullPage for the whole scrollable page, " +
       "or element to capture one element. This is the closest equivalent to the user looking at the screen.",
     readOnly: true,
+    idempotent: true,
+    openWorld: true,
     inputSchema: {
       type: "object",
       properties: {
@@ -56,6 +60,8 @@ export const observeTools = [
       "Return the visible text of the page (or of one element), collapsed to readable lines. " +
       "Cheaper than a snapshot when you only need to read content.",
     readOnly: true,
+    idempotent: true,
+    openWorld: true,
     inputSchema: {
       type: "object",
       properties: {
@@ -74,6 +80,8 @@ export const observeTools = [
       "Return raw outerHTML of the page or of one element. Large â€” prefer browser_snapshot or browser_query " +
       "unless you specifically need markup (attributes, inline scripts, structure).",
     readOnly: true,
+    idempotent: true,
+    openWorld: true,
     inputSchema: {
       type: "object",
       properties: {
@@ -94,6 +102,8 @@ export const observeTools = [
       "attributes, bounding box and visibility. Use this when you know what you are looking for; use " +
       "browser_snapshot when you want to explore.",
     readOnly: true,
+    idempotent: true,
+    openWorld: true,
     inputSchema: {
       type: "object",
       properties: {
@@ -117,6 +127,8 @@ export const observeTools = [
       "Search the page for a string the way Ctrl+F does, and return the matching elements with refs so you " +
       "can scroll to or click them.",
     readOnly: true,
+    idempotent: true,
+    openWorld: true,
     inputSchema: {
       type: "object",
       properties: {
@@ -138,6 +150,8 @@ export const observeTools = [
       "anything a human could do in the DevTools console. Awaited if it returns a Promise. " +
       "Wrap in an IIFE for multi-statement code.",
     destructive: true,
+    idempotent: false,
+    openWorld: true,
     inputSchema: {
       type: "object",
       properties: {
@@ -158,6 +172,8 @@ export const observeTools = [
       "Return console messages (log, info, warn, error, debug) captured from the page, newest last. " +
       "Requires the CDP engine. Clears the buffer when clear is true.",
     readOnly: true,
+    idempotent: true,
+    openWorld: true,
     inputSchema: {
       type: "object",
       properties: {
@@ -177,6 +193,8 @@ export const observeTools = [
       "Return HTTP requests the page made (method, URL, status, type, size, duration), like the DevTools " +
       "Network panel. Optionally fetch a response body. Requires the CDP engine.",
     readOnly: true,
+    idempotent: true,
+    openWorld: true,
     inputSchema: {
       type: "object",
       properties: {
@@ -210,6 +228,8 @@ export const observeTools = [
       "Block until a condition is met: page load complete, a selector appears/disappears, or a text string " +
       "appears. Always prefer this over guessing with sleeps.",
     readOnly: true,
+    idempotent: true,
+    openWorld: true,
     inputSchema: {
       type: "object",
       properties: {
@@ -233,6 +253,8 @@ export const observeTools = [
       "List the iframes/frames in the page with their URLs and an index. Pass that index as the `frame` " +
       "argument of other tools to operate inside the frame.",
     readOnly: true,
+    idempotent: true,
+    openWorld: true,
     inputSchema: { type: "object", properties: { ...TAB_ARG } },
     run: (bridge, args) => forward(bridge, args, "frames"),
   },
@@ -244,6 +266,8 @@ export const observeTools = [
       "Return the tab's title, URL, ready state, viewport size, scroll position, document size, language, " +
       "charset, and whether the page is still loading.",
     readOnly: true,
+    idempotent: true,
+    openWorld: true,
     inputSchema: { type: "object", properties: { ...TAB_ARG } },
     run: (bridge, args) => forward(bridge, args, "page_info"),
   },

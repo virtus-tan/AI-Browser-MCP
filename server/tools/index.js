@@ -26,6 +26,8 @@ const tabsTool = {
     "window, title, URL and whether it is active. Use this first whenever you need to know which Tab ID " +
     "to operate on. This is the equivalent of the user looking at their tab bar.",
   readOnly: true,
+  idempotent: true,
+  openWorld: false,
   inputSchema: {
     type: "object",
     properties: {
@@ -96,6 +98,8 @@ const browserInfoTool = {
     "Report which browsers are connected, how many tabs each has, and whether the DevTools Protocol engine " +
     "(needed for trusted clicks, console and network capture) is attached. Use it to diagnose 'no browser' errors.",
   readOnly: true,
+  idempotent: true,
+  openWorld: false,
   inputSchema: { type: "object", additionalProperties: false },
   run: async (bridge) => ({ ...bridge.info, tabs: bridge.registry.listAll() }),
 };
@@ -123,9 +127,10 @@ export function toolListForMcp() {
     inputSchema: t.inputSchema,
     annotations: {
       title: t.title,
-      readOnlyHint: !!t.readOnly,
-      destructiveHint: !!t.destructive,
-      openWorldHint: true,
+      readOnlyHint: t.readOnly === true,
+      destructiveHint: t.destructive === true,
+      idempotentHint: t.idempotent === true,
+      openWorldHint: t.openWorld === true,
     },
   }));
 }

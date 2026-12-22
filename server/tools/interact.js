@@ -19,6 +19,9 @@ export const interactTools = [
       "The click is dispatched through the Chrome DevTools Protocol when available, so it is a real trusted " +
       "click at the element's centre; otherwise it falls back to a synthetic DOM click. " +
       "Handles right/middle click and double click.",
+    readOnly: false,
+    idempotent: false,
+    openWorld: true,
     inputSchema: {
       type: "object",
       properties: {
@@ -45,6 +48,9 @@ export const interactTools = [
       "Focus an element and type text into it, character by character (real key events under CDP, so " +
       "autocomplete, input masks and JS listeners all fire). Set clear first to empty the field. " +
       "Set submit to press Enter afterwards. Works on inputs, textareas, contenteditable and rich editors.",
+    readOnly: false,
+    idempotent: false,
+    openWorld: true,
     inputSchema: {
       type: "object",
       properties: {
@@ -67,6 +73,9 @@ export const interactTools = [
     description:
       "Press a key or key combination on the page, e.g. \"Enter\", \"Tab\", \"Escape\", \"ArrowDown\", " +
       "\"Control+A\", \"Meta+Shift+T\". Targets the focused element unless a target is given.",
+    readOnly: false,
+    idempotent: false,
+    openWorld: true,
     inputSchema: {
       type: "object",
       properties: {
@@ -86,6 +95,9 @@ export const interactTools = [
     description:
       "Move the mouse over an element, triggering CSS :hover, mouseover/mouseenter and any JS that depends " +
       "on them (dropdown menus, tooltips).",
+    readOnly: false,
+    idempotent: false,
+    openWorld: true,
     inputSchema: {
       type: "object",
       properties: {
@@ -103,6 +115,9 @@ export const interactTools = [
     description:
       "Scroll the page or a scrollable element. Use deltaY (positive = down), a target element to scroll " +
       "into view, or to:\"top\"|\"bottom\". Scroll events fire like a real wheel.",
+    readOnly: false,
+    idempotent: false,
+    openWorld: true,
     inputSchema: {
       type: "object",
       properties: {
@@ -124,6 +139,9 @@ export const interactTools = [
     description:
       "Choose an option in a <select> element by value, visible label, or index. Fires the change/input " +
       "events that frameworks listen for.",
+    readOnly: false,
+    idempotent: true,
+    openWorld: true,
     inputSchema: {
       type: "object",
       properties: {
@@ -143,6 +161,9 @@ export const interactTools = [
     name: "browser_set_checked",
     title: "Check or uncheck",
     description: "Tick or untick a checkbox, or select a radio button, firing the proper events.",
+    readOnly: false,
+    idempotent: true,
+    openWorld: true,
     inputSchema: {
       type: "object",
       properties: {
@@ -161,6 +182,9 @@ export const interactTools = [
     description:
       "Drag from a source element to a target element (or to explicit coordinates). Works with HTML5 " +
       "drag-and-drop and with pointer-based drag libraries.",
+    readOnly: false,
+    idempotent: false,
+    openWorld: true,
     inputSchema: {
       type: "object",
       properties: {
@@ -182,6 +206,9 @@ export const interactTools = [
     description:
       "Set files on an <input type=file> without opening a picker dialog. Paths must exist on the machine " +
       "running the browser and be readable by the extension's file access grant.",
+    readOnly: false,
+    idempotent: false,
+    openWorld: true,
     inputSchema: {
       type: "object",
       properties: {
@@ -201,6 +228,9 @@ export const interactTools = [
     description:
       "Accept or dismiss a native JavaScript dialog (alert, confirm, prompt, beforeunload). " +
       "Call with no action to just report the pending dialog. If you do not handle a dialog it blocks the page.",
+    readOnly: false,
+    idempotent: false,
+    openWorld: true,
     inputSchema: {
       type: "object",
       properties: {
@@ -218,6 +248,9 @@ export const interactTools = [
     description:
       "Read the clipboard, or write text to it, or send a real Ctrl+C / Ctrl+V to the page. " +
       "Read requires the user to grant clipboard-read; write requires user activation in some browsers.",
+    readOnly: false,
+    idempotent: false,
+    openWorld: true,
     inputSchema: {
       type: "object",
       properties: {
@@ -237,6 +270,8 @@ export const interactTools = [
       "Draw a visible outline around an element for a couple of seconds so the user can see exactly what " +
       "you are about to act on. Purely visual, no side effects.",
     readOnly: true,
+    idempotent: true,
+    openWorld: true,
     inputSchema: {
       type: "object",
       properties: {
@@ -255,6 +290,8 @@ export const interactTools = [
     description:
       "List files downloaded during this session, or wait for the next download to finish and return its path.",
     readOnly: true,
+    idempotent: true,
+    openWorld: false,
     inputSchema: {
       type: "object",
       properties: {

@@ -6,7 +6,9 @@ extension popup have a Tab ID — all other tabs are hidden from the AI and bloc
 focused tab is not active, omitting `tab` is refused rather than falling back to another
 tab. Results are compact JSON; screenshots come back as real images.
 
-`R` = read-only · `D` = destructive (flagged for permission prompts)
+`R` = read-only · `D` = destructive. Every tool also declares the four MCP annotation
+hints — `readOnlyHint`, `destructiveHint`, `idempotentHint` and `openWorldHint` — as
+explicit booleans so hosts can warn before invoking.
 
 ---
 
