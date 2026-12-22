@@ -1,5 +1,7 @@
 # Browser MCP — Let AI Drive Your Real Browser
 
+[![M8ven Score](https://m8ven.ai/badge/mcp/virtus-tan-ai-browser-mcp-et7v7h?v=a847d6af66a5653f36e41baaa9c0041b)](https://m8ven.ai/mcp/virtus-tan-ai-browser-mcp-et7v7h?s=readme)
+
 Browser MCP connects an AI assistant (such as [opencode](https://opencode.ai) or any
 MCP-compatible client) to the browser you already use. The AI can read pages, click,
 type, scroll, inspect the console and network, take screenshots, and more — using the
